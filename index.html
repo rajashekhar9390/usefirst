@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153f34">
+<title>UseFirst — Kitchen planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#d9f66d" d="M4 14h32v6a16 16 0 0 1-32 0Z"/><path fill="#153f34" d="M11 14h3v6a6 6 0 0 0 12 0v-6h3v6a9 9 0 0 1-18 0Z"/><path fill="#d9f66d" d="M19 12Q7 13 8 3Q19 3 19 12M21 12Q20 0 34 2Q33 13 21 12"/></svg>UseFirst</div>
+  <nav aria-label="Workspace"><button data-nav="Kitchen" aria-current="page">Kitchen</button><button data-nav="Meals">Meals</button><button data-nav="History">History</button></nav>
+  <div class="user"><button data-act="settings" id="dataButton">Kitchen data</button><button class="primary" data-act="add">＋ Add food</button></div>
+</div></header>
+<main class="wrap">
+<div id="sample"></div>
+<section id="hero">
+  <div><div class="eyebrow" id="date"></div>
+  <h1 id="headline"></h1><p id="intro"></p>
+  <button class="green" data-act="plan">Plan a meal <span>↗</span></button></div>
+  <svg viewBox="0 0 450 235" class="still" aria-hidden="true">
+    <defs>
+      <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffd987"/></pattern>
+    </defs>
+    <circle cx="242" cy="156" r="153" fill="#f6d682"/>
+    <path d="M80 125Q28 87 64 57Q100 46 122 118M118 132Q92 54 140 47Q177 57 153 139" fill="#408961"/>
+    <path d="M59 73L112 150M139 62L123 139" stroke="#1b5b42" fill="none" stroke-width="3"/>
+    <g transform="rotate(29 314 111)">
+      <rect x="279" y="-2" width="65" height="195" rx="33" fill="#e68a39"/>
+      <rect x="279" y="-2" width="55" height="195" rx="29" fill="#ffb657"/>
+      <path d="M281 52Q297 23 323 27Q306 49 281 52M281 89Q296 58 323 65Q309 84 281 89M281 125Q297 95 323 101Q308 123 281 125" fill="#ffe0a1"/>
+    </g>
+    <g fill="#256949"><path d="M226 137Q137 99 167 55Q179 41 196 63Q178 1 219 11Q247 19 238 64Q263 14 284 36Q307 72 226 137"/><path d="M287 155Q343 61 407 102Q420 142 287 155"/></g>
+    <path d="M220 124L213 33M216 88L192 72M219 105L259 61M323 133L392 110" fill="none" stroke="#98bd70" stroke-width="4"/>
+    <path d="M172 159Q72 97 109 68Q138 49 196 138" fill="#ff803e"/>
+    <path d="M130 80l-8 9M144 97l-9 10" stroke="#b74928" stroke-width="4"/>
+    <circle cx="259" cy="116" r="39" fill="#eb5d41"/><path d="M253 82l-22-5 14 13-8 8 21-5 17 9-6-13 17-9-21 2 4-19-9 1Z" fill="#144b36"/>
+    <path d="M86 119H365Q357 214 235 228Q100 219 86 119" fill="#14604e"/>
+    <path d="M86 119H298Q290 208 192 221Q89 198 86 119" fill="#25856b"/>
+    <path d="M104 145Q117 183 166 197M127 144Q140 178 185 194M151 144Q176 184 207 188" stroke="#73ba8e" stroke-width="5" fill="none"/>
+    <rect x="77" y="114" width="297" height="16" rx="8" fill="#104936"/>
+    <path d="M168 217h114v15H168Z" fill="#154f40"/>
+    <circle cx="343" cy="191" r="48" fill="#fc9942"/><circle cx="343" cy="191" r="43" fill="url(#hatch)"/>
+    <path d="M341 150Q311 112 277 151Q306 169 341 150M343 153Q381 148 371 128Q353 132 343 153" fill="#245e43"/>
+    <path d="M74 196Q62 145 107 152Q155 143 144 199Q137 230 94 224Q72 217 74 196" fill="#db5137"/>
+    <path d="M108 156l-32-7 20 18-7 9 23-9 23 6-12-12 15-11-23 3-13-20Z" fill="#20533e"/>
+    <path d="M52 128v24M40 140h24M396 57v22M385 68h22" stroke="#17553f" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+</section>
+<div id="layout">
+<section>
+  <div class="row"><h2 id="listTitle">My groceries</h2><input type="search" id="query" placeholder="Search groceries" aria-label="Search groceries"></div>
+  <div id="filters" class="filters"></div>
+  <div id="list"></div>
+</section>
+<aside id="side"></aside>
+</div>
+<footer><span>UseFirst · Stored in this browser</span><span>Target dates are planning reminders. Follow the food label.</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><form id="form"><div class="row"><h2 id="dialogTitle"></h2><button type="button" data-act="close" aria-label="Close" class="close">×</button></div>
+<div id="fields"></div><p class="error" role="alert" id="error"></p><div id="actions"></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="pantry.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body></html>
